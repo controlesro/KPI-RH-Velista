@@ -192,7 +192,7 @@ function periodStats(months){
 }
 function renderBonuses(){
  const first=periodStats(MONTHS.slice(0,6)),second=periodStats(MONTHS.slice(6)),year=periodStats(MONTHS);
- [first,second,year].forEach((x,i)=>{const el=document.querySelectorAll("#bonusSummary .bonus-card")[i];el.querySelector(".bonus-amount").textContent=money(x.bonus);el.querySelector(".bonus-sub").textContent="Equipe · "+pct(x.attainment)+" de atingimento · "+fmt(x.hired)+" / "+fmt(x.target)+" contratações";});
+ [first,second,year].forEach((x,i)=>{const el=document.querySelectorAll("#bonusSummary .bonus-card")[i];el.querySelector(".bonus-amount").textContent=money(i===2?first.bonus+second.bonus:x.bonus);el.querySelector(".bonus-sub").textContent="Equipe · "+pct(x.attainment)+" de atingimento · "+fmt(x.hired)+" / "+fmt(x.target)+" contratações";});
  const names=[...new Set(allRows.map(r=>r.recruiter).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
  document.getElementById("bonusRecruiterRows").innerHTML=names.length?names.map(name=>{
   const aRows=allRows.filter(r=>r.recruiter===name&&MONTHS.slice(0,6).includes(r.month)),bRows=allRows.filter(r=>r.recruiter===name&&MONTHS.slice(6).includes(r.month)),yRows=allRows.filter(r=>r.recruiter===name);

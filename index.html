@@ -169,7 +169,8 @@ function setMetrics(rows){
   const attainment=target?hired/target:0;
   const conversion=candidates?hired/candidates:0;
   const values=[candidates,interviews,hired,pct(attainment),approved,wd,cd,pct(conversion)];
-  document.querySelectorAll("#metrics .metric-value").forEach((el,i)=>el.textContent=values[i]);\n  const m=document.getElementById("month").value;document.getElementById("attainmentFoot").textContent=m==="all"?"Meta anual: 48 contratações por recrutador":(m==="sem1"||m==="sem2"?"Meta semestral: 24 contratações por recrutador":"Meta mensal: 4 contratações por recrutador");
+  document.querySelectorAll("#metrics .metric-value").forEach((el,i)=>el.textContent=values[i]);
+  const m=document.getElementById("month").value;document.getElementById("attainmentFoot").textContent=m==="all"?"Meta anual: 48 contratações por recrutador":(m==="sem1"||m==="sem2"?"Meta semestral: 24 contratações por recrutador":"Meta mensal: 4 contratações por recrutador");
 }
 function groupRecruiters(rows){
   const map=new Map();

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velista | Dashboard de Recrutamento 2027</title>
+<script src="https://www.gstatic.com/charts/loader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#f3f6f4;--panel:#fff;--ink:#17231d;--muted:#6d7b73;--line:#e4ebe6;--green:#16834a;--green2:#dff2e5;--lime:#a7d7ad;--orange:#e99b22;--red:#d9534f;--shadow:0 8px 28px rgba(24,55,37,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+header{background:linear-gradient(115deg,#0e6738,#1c9b55);color:#fff;padding:24px clamp(18px,4vw,48px);display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}.mark{width:44px;height:44px;border-radius:13px;background:#fff;color:#13733f;display:grid;place-items:center;font-weight:900;font-size:21px;box-shadow:0 5px 16px #003d2638}.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.78}.brand h1{font-size:22px;margin:2px 0 0;font-weight:750}.header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+button,select{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:#fff;color:var(--ink)}button{cursor:pointer;font-weight:650}button:hover{filter:brightness(.97)}.header-right button{border-color:#ffffff55;background:#ffffff18;color:#fff}.status{font-size:12px;opacity:.9}
+main{max-width:1440px;margin:0 auto;padding:24px clamp(14px,3vw,36px) 44px}
+.toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:18px}.field{display:grid;gap:5px}.field label{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}.field select{min-width:170px}.hint{color:var(--muted);font-size:12px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px 18px;box-shadow:var(--shadow);min-width:0}.metric-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:650}.metric-icon{width:32px;height:32px;border-radius:10px;background:var(--green2);color:var(--green);display:grid;place-items:center;font-size:16px}.metric-value{font-size:30px;letter-spacing:-.04em;font-weight:800;margin:9px 0 1px}.metric-foot{font-size:12px;color:var(--muted)}.positive{color:var(--green)}.negative{color:var(--red)}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 2px 12px}.section-title h2{font-size:16px;margin:0}.section-title p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.chart-card{min-height:300px}.chart-wrap{height:235px;position:relative;margin-top:12px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line)}th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:750}td{font-size:13px}.num{text-align:right;font-variant-numeric:tabular-nums}.pill{display:inline-flex;padding:4px 9px;border-radius:999px;background:var(--green2);color:var(--green);font-size:11px;font-weight:750}.bar{height:7px;background:#edf2ee;border-radius:20px;overflow:hidden;min-width:85px}.bar>i{display:block;height:100%;background:var(--green);border-radius:20px}.empty{padding:25px;text-align:center;color:var(--muted)}.error{background:#fff1ef;color:#9d2f2a;border:1px solid #f3c8c3;padding:12px 14px;border-radius:12px;margin:12px 0;display:none}.footer{color:var(--muted);font-size:11px;text-align:center;margin-top:24px}.loading{opacity:.6;pointer-events:none}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.three{grid-template-columns:1fr}}
+@media(max-width:520px){header{padding:18px}.brand h1{font-size:18px}.grid{gap:9px}.card{padding:14px}.metric-value{font-size:25px}.toolbar{align-items:stretch}.field,.field select{width:100%}.hint{margin:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="mark">V</div><div><div class="eyebrow">Velista · Gestão de Pessoas</div><h1>Dashboard de Recrutamento 2027</h1></div></div>
+  <div class="header-right"><span class="status" id="connection">Conectando à planilha…</span><button id="refreshBtn">↻ Atualizar agora</button></div>
+</header>
+<main id="app">
+  <div class="toolbar">
+    <div class="field"><label for="month">Mês de referência</label><select id="month">
+      <option value="all">Ano completo · 2027</option>
+      <option value="Jan/27">Janeiro</option><option value="Fev/27">Fevereiro</option><option value="Mar/27">Março</option><option value="Abr/27">Abril</option><option value="Mai/27">Maio</option><option value="Jun/27">Junho</option><option value="Jul/27">Julho</option><option value="Ago/27">Agosto</option><option value="Set/27">Setembro</option><option value="Out/27">Outubro</option><option value="Nov/27">Novembro</option><option value="Dez/27">Dezembro</option>
+    </select></div>
+    <div class="field"><label for="recruiter">Recrutador</label><select id="recruiter"><option value="all">Todos os recrutadores</option></select></div>
+    <div class="hint">Atualização automática a cada 30 segundos · <span id="updated">Aguardando primeira leitura</span></div>
+  </div>
+  <div class="error" id="error"></div>
+  <section class="grid" id="metrics">
+    <div class="card"><div class="metric-top">Candidatos registrados <span class="metric-icon">♙</span></div><div class="metric-value">—</div><div class="metric-foot">Nas abas mensais</div></div>
+    <div class="card"><div class="metric-top">Entrevistas realizadas <span class="metric-icon">▣</span></div><div class="metric-value">—</div><div class="metric-foot">Marcadas como realizadas</div></div>
+    <div class="card"><div class="metric-top">Contratações <span class="metric-icon">✓</span></div><div class="metric-value">—</div><div class="metric-foot">Coluna Contratado = Sim</div></div>
+    <div class="card"><div class="metric-top">Atingimento da meta <span class="metric-icon">◎</span></div><div class="metric-value">—</div><div class="metric-foot">Meta mensal de 4 contratações</div></div>
+    <div class="card"><div class="metric-top">Aprovações <span class="metric-icon">★</span></div><div class="metric-value">—</div><div class="metric-foot">Aprovado/R&amp;S = Sim</div></div>
+    <div class="card"><div class="metric-top">Desistências no processo <span class="metric-icon">↘</span></div><div class="metric-value">—</div><div class="metric-foot">Registros na coluna Desistências</div></div>
+    <div class="card"><div class="metric-top">Desistências de contratação <span class="metric-icon">!</span></div><div class="metric-value">—</div><div class="metric-foot">Registros na coluna correspondente</div></div>
+    <div class="card"><div class="metric-top">Taxa de conversão em contratação <span class="metric-icon">％</span></div><div class="metric-value">—</div><div class="metric-foot">Contratações ÷ candidatos registrados</div></div>
+  </section>
+  <div class="section-title"><div><h2>Evolução mensal</h2><p>Contratações e desistências ao longo de 2027</p></div></div>
+  <section class="two">
+    <div class="card chart-card"><div class="metric-top">Contratações por mês</div><div class="chart-wrap"><canvas id="monthlyChart"></canvas></div></div>
+    <div class="card chart-card"><div class="metric-top">Desistências por tipo</div><div class="chart-wrap"><canvas id="withdrawChart"></canvas></div></div>
+  </section>
+  <div class="section-title"><div><h2>Desempenho por recrutador</h2><p>Volume de entrevistas, aprovações, contratações e desistências</p></div></div>
+  <section class="card table-wrap">
+    <table><thead><tr><th>Recrutador</th><th class="num">Candidatos</th><th class="num">Entrevistas</th><th class="num">Aprovações</th><th class="num">Contratações</th><th class="num">Desistências</th><th class="num">Contribuição à meta global</th></tr></thead><tbody id="recruiterRows"><tr><td colspan="7" class="empty">Carregando dados…</td></tr></tbody></table>
+    <div class="footer" style="text-align:left">A contribuição mostra quanto cada recrutador representa da meta global de 4 contratações no mês (ou 48 no ano). A meta individual por recrutador pode ser configurada separadamente, se for o caso.</div>
+  </section>
+  <div class="section-title"><div><h2>Detalhamento do mês</h2><p>Registros consolidados da aba selecionada</p></div></div>
+  <section class="card table-wrap">
+    <table><thead><tr><th>Candidato</th><th>Recrutador</th><th>Entrevista realizada</th><th>Aprovado</th><th>Contratado</th><th>Desistência</th><th>Desistência contratação</th></tr></thead><tbody id="candidateRows"><tr><td colspan="7" class="empty">Selecione um mês para visualizar os registros.</td></tr></tbody></table>
+  </section>
+  <div class="footer">Fonte: Google Sheets · Candidatos Velista - 2027 · Atualização por consulta periódica (30 s).</div>
+</main>
+<script>
+const SHEET_ID = "14mJy20_mpHl2OGUOybSl9CdFd5Dw24UJH8eWIdDsLvY";
+const MONTHS = ["Jan/27","Fev/27","Mar/27","Abr/27","Mai/27","Jun/27","Jul/27","Ago/27","Set/27","Out/27","Nov/27","Dez/27"];
+const MONTH_LABELS = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+const TARGET_MONTH = 4;
+let allRows = [], charts = {};
+const norm = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const val = v => v == null ? "" : String(v).trim();
+const yes = v => ["sim","s","yes","true","verdadeiro","1","x"].includes(norm(v));
+const isFilled = v => { const n=norm(v); return !!n && !["nao","no","false","0","-"].includes(n); };
+function colIndex(labels, patterns){
+  for(let i=0;i<labels.length;i++){const n=norm(labels[i]);if(patterns.some(p=>p(n)))return i;}
+  return -1;
+}
+function mapTable(dt, month){
+  const labels=[];for(let c=0;c<dt.getNumberOfColumns();c++)labels.push(dt.getColumnLabel(c)||"");
+  const idx={
+    recruiter:colIndex(labels,[n=>n==="recrutador"||n.startsWith("recrutador")]),
+    candidate:colIndex(labels,[n=>n.includes("nomedocandidato")]),
+    interviewDone:colIndex(labels,[n=>n.includes("entrevistarealizada")]),
+    approved:colIndex(labels,[n=>n.startsWith("aprovado")]),
+    withdrawals:colIndex(labels,[n=>n==="desistencias"||n==="desistencia"]),
+    hired:colIndex(labels,[n=>n==="contratado"||n==="contratada"||n==="contratados"]),
+    contractDrop:colIndex(labels,[n=>n.includes("desistenciacontratacao")]),
+    interviewDate:colIndex(labels,[n=>n.includes("datadaentrevista")])
+  };
+  if(idx.recruiter<0 || idx.hired<0) throw new Error("Não encontrei os cabeçalhos 'Recrutador' e/ou 'Contratado' na aba "+month+". Confira se a primeira linha contém os títulos.");
+  const rows=[];
+  for(let r=0;r<dt.getNumberOfRows();r++){
+    const get=i=>i<0?"":val(dt.getValue(r,i) ?? dt.getFormattedValue(r,i));
+    const row={month,recruiter:get(idx.recruiter),candidate:get(idx.candidate),interviewDone:get(idx.interviewDone),approved:get(idx.approved),withdrawals:get(idx.withdrawals),hired:get(idx.hired),contractDrop:get(idx.contractDrop),interviewDate:get(idx.interviewDate)};
+    if(row.recruiter||row.candidate||row.hired||row.withdrawals||row.contractDrop) rows.push(row);
+  }
+  return rows;
+}
+function fetchMonth(month){
+  return new Promise((resolve,reject)=>{
+    const url=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=${encodeURIComponent(month)}&headers=1`;
+    const q=new google.visualization.Query(url);q.setQuery("select *");
+    q.send(resp=>{if(resp.isError()){reject(new Error(resp.getMessage()+" "+resp.getDetailedMessage()));return;}try{resolve(mapTable(resp.getDataTable(),month));}catch(e){reject(e);}});
+  });
+}
+async function loadAll(){
+  document.getElementById("app").classList.add("loading");
+  document.getElementById("error").style.display="none";
+  try{
+    const results=await Promise.all(MONTHS.map(fetchMonth));
+    allRows=results.flat();
+    document.getElementById("connection").textContent="● Conectado à planilha";
+    document.getElementById("connection").style.color="#d9ffe5";
+    document.getElementById("updated").textContent="Atualizado às "+new Date().toLocaleTimeString("pt-BR");
+    fillRecruiterFilter();render();
+  }catch(e){
+    document.getElementById("connection").textContent="Falha na conexão";
+    const box=document.getElementById("error");box.style.display="block";
+    box.textContent="Não foi possível ler a planilha. Verifique se o compartilhamento permite que qualquer pessoa com o link visualize os dados e se os nomes das abas estão corretos. Detalhe: "+e.message;
+  }finally{document.getElementById("app").classList.remove("loading");}
+}
+function fillRecruiterFilter(){
+  const sel=document.getElementById("recruiter"),old=sel.value;
+  const names=[...new Set(allRows.map(r=>r.recruiter).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+  sel.innerHTML='<option value="all">Todos os recrutadores</option>'+names.map(n=>`<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+  if(names.includes(old))sel.value=old;
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function selectedRows(){
+  const m=document.getElementById("month").value,rec=document.getElementById("recruiter").value;
+  return allRows.filter(r=>(m==="all"||r.month===m)&&(rec==="all"||r.recruiter===rec));
+}
+function count(rows,key,predicate=yes){return rows.filter(r=>predicate(r[key])).length;}
+function fmt(n){return Number(n||0).toLocaleString("pt-BR");}
+function pct(n){return (n*100).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%";}
+function setMetrics(rows){
+  const candidates=rows.filter(r=>r.candidate).length;
+  const interviews=count(rows,"interviewDone");
+  const hired=count(rows,"hired");
+  const approved=count(rows,"approved");
+  const wd=rows.filter(r=>isFilled(r.withdrawals)).length;
+  const cd=rows.filter(r=>isFilled(r.contractDrop)).length;
+  const target=document.getElementById("month").value==="all"?TARGET_MONTH*12:TARGET_MONTH;
+  const attainment=target?Math.min(hired/target,1):0;
+  const conversion=candidates?hired/candidates:0;
+  const values=[candidates,interviews,hired,pct(attainment),approved,wd,cd,pct(conversion)];
+  document.querySelectorAll("#metrics .metric-value").forEach((el,i)=>el.textContent=values[i]);
+}
+function groupRecruiters(rows){
+  const map=new Map();
+  rows.forEach(r=>{const name=r.recruiter||"Sem recrutador";if(!map.has(name))map.set(name,[]);map.get(name).push(r);});
+  return [...map.entries()].map(([name,rs])=>({name,candidates:rs.filter(x=>x.candidate).length,interviews:count(rs,"interviewDone"),approved:count(rs,"approved"),hired:count(rs,"hired"),withdrawals:rs.filter(x=>isFilled(x.withdrawals)).length,attainment:count(rs,"hired")/(document.getElementById("month").value==="all"?TARGET_MONTH*12:TARGET_MONTH)})).sort((a,b)=>b.hired-a.hired||a.name.localeCompare(b.name,"pt-BR"));
+}
+function renderRecruiters(rows){
+  const body=document.getElementById("recruiterRows"),data=groupRecruiters(rows);
+  body.innerHTML=data.length?data.map(x=>`<tr><td><strong>${escapeHtml(x.name)}</strong></td><td class="num">${fmt(x.candidates)}</td><td class="num">${fmt(x.interviews)}</td><td class="num">${fmt(x.approved)}</td><td class="num"><strong>${fmt(x.hired)}</strong></td><td class="num">${fmt(x.withdrawals)}</td><td class="num"><div style="display:flex;align-items:center;gap:8px;justify-content:flex-end"><span>${pct(x.attainment)}</span><span class="bar"><i style="width:${x.attainment*100}%"></i></span></div></td></tr>`).join(""):'<tr><td colspan="7" class="empty">Nenhum registro encontrado para os filtros selecionados.</td></tr>';
+}
+function renderCandidates(rows){
+  const body=document.getElementById("candidateRows"),m=document.getElementById("month").value;
+  const data=rows.filter(r=>m!=="all" && r.candidate).slice(0,300);
+  body.innerHTML=data.length?data.map(r=>`<tr><td>${escapeHtml(r.candidate||"—")}</td><td>${escapeHtml(r.recruiter||"—")}</td><td>${yes(r.interviewDone)?'<span class="pill">Sim</span>':escapeHtml(r.interviewDone||"—")}</td><td>${yes(r.approved)?'<span class="pill">Sim</span>':escapeHtml(r.approved||"—")}</td><td>${yes(r.hired)?'<span class="pill">Sim</span>':escapeHtml(r.hired||"—")}</td><td>${escapeHtml(r.withdrawals||"—")}</td><td>${escapeHtml(r.contractDrop||"—")}</td></tr>`).join(""):'<tr><td colspan="7" class="empty">Selecione um mês específico para ver os candidatos.</td></tr>';
+}
+function chart(id,type,data,options){
+  const ctx=document.getElementById(id);if(charts[id])charts[id].destroy();
+  charts[id]=new Chart(ctx,{type,data,options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom",labels:{usePointStyle:true,boxWidth:8,font:{size:11}}}},scales:type==="bar"||type==="line"?{y:{beginAtZero:true,ticks:{precision:0},grid:{color:"#edf1ee"}},x:{grid:{display:false}}}:{},...options}});
+}
+function renderCharts(){
+  const monthly=MONTHS.map((month,i)=>{const rs=allRows.filter(r=>r.month===month);return {label:MONTH_LABELS[i],hired:count(rs,"hired"),withdrawals:rs.filter(r=>isFilled(r.withdrawals)).length};});
+  chart("monthlyChart","bar",{labels:monthly.map(x=>x.label),datasets:[{label:"Contratações",data:monthly.map(x=>x.hired),backgroundColor:"#16834a",borderRadius:6},{label:"Desistências",data:monthly.map(x=>x.withdrawals),backgroundColor:"#e99b22",borderRadius:6}]},{scales:{y:{beginAtZero:true,ticks:{precision:0},grid:{color:"#edf1ee"}},x:{grid:{display:false}}}});
+  const rs=selectedRows(),wd=rs.filter(r=>isFilled(r.withdrawals)).length,cd=rs.filter(r=>isFilled(r.contractDrop)).length;
+  chart("withdrawChart","doughnut",{labels:["Desistências no processo","Desistências de contratação"],datasets:[{data:[wd,cd],backgroundColor:["#e99b22","#d9534f"],borderWidth:0,hoverOffset:5}]},{cutout:"68%"});
+}
+function render(){
+  const rows=selectedRows();setMetrics(rows);renderRecruiters(rows);renderCandidates(rows);renderCharts();
+}
+document.getElementById("month").addEventListener("change",render);
+document.getElementById("recruiter").addEventListener("change",render);
+document.getElementById("refreshBtn").addEventListener("click",loadAll);
+google.charts.load("current",{packages:["corechart","table"]});
+google.charts.setOnLoadCallback(()=>{loadAll();setInterval(loadAll,30000);});
+</script>
+</body>
+</html>

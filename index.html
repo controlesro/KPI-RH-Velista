@@ -140,9 +140,20 @@ function fillRecruiterFilter(){
   if(names.includes(old))sel.value=old;
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function selectedMonths(){
+  const m=document.getElementById("month").value;
+  if(m==="sem1")return MONTHS.slice(0,6);
+  if(m==="sem2")return MONTHS.slice(6);
+  if(m==="all")return MONTHS;
+  return [m];
+}
+function selectedTarget(){
+  const m=document.getElementById("month").value;
+  return m==="all"?TARGET_MONTH*12:(m==="sem1"||m==="sem2"?TARGET_MONTH*6:TARGET_MONTH);
+}
 function selectedRows(){
-  const m=document.getElementById("month").value,rec=document.getElementById("recruiter").value;
-  return allRows.filter(r=>(m==="all"||r.month===m)&&(rec==="all"||r.recruiter===rec));
+  const months=selectedMonths(),rec=document.getElementById("recruiter").value;
+  return allRows.filter(r=>months.includes(r.month)&&(rec==="all"||r.recruiter===rec));
 }
 function count(rows,key,predicate=yes){return rows.filter(r=>predicate(r[key])).length;}
 function fmt(n){return Number(n||0).toLocaleString("pt-BR");}
@@ -154,8 +165,8 @@ function setMetrics(rows){
   const approved=count(rows,"approved");
   const wd=rows.filter(r=>isFilled(r.withdrawals)).length;
   const cd=rows.filter(r=>isFilled(r.contractDrop)).length;
-  const target=document.getElementById("month").value==="all"?TARGET_MONTH*12:TARGET_MONTH;
-  const attainment=target?Math.min(hired/target,1):0;
+  const target=selectedTarget();
+  const attainment=target?hired/target:0;
   const conversion=candidates?hired/candidates:0;
   const values=[candidates,interviews,hired,pct(attainment),approved,wd,cd,pct(conversion)];
   document.querySelectorAll("#metrics .metric-value").forEach((el,i)=>el.textContent=values[i]);\n  const m=document.getElementById("month").value;document.getElementById("attainmentFoot").textContent=m==="all"?"Meta anual: 48 contratações por recrutador":(m==="sem1"||m==="sem2"?"Meta semestral: 24 contratações por recrutador":"Meta mensal: 4 contratações por recrutador");

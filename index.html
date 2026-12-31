@@ -77,7 +77,9 @@ main{max-width:1440px;margin:0 auto;padding:24px clamp(14px,3vw,36px) 44px}
 const SHEET_ID = "14mJy20_mpHl2OGUOybSl9CdFd5Dw24UJH8eWIdDsLvY";
 const MONTHS = ["Jan/27","Fev/27","Mar/27","Abr/27","Mai/27","Jun/27","Jul/27","Ago/27","Set/27","Out/27","Nov/27","Dez/27"];
 const MONTH_LABELS = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
-const TARGET_MONTH = 4;\nconst SEMESTER_BONUS = 750;\nconst BONUS_THRESHOLD = 0.70;
+const TARGET_MONTH = 4;
+const SEMESTER_BONUS = 750;
+const BONUS_THRESHOLD = 0.70;
 let allRows = [], charts = {};
 const norm = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
 const val = v => v == null ? "" : String(v).trim();

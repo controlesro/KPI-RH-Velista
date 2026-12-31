@@ -29,7 +29,7 @@ main{max-width:1440px;margin:0 auto;padding:24px clamp(14px,3vw,36px) 44px}
 <main id="app">
   <div class="toolbar">
     <div class="field"><label for="month">Mês de referência</label><select id="month">
-      <option value="all">Ano completo · 2027</option>
+      <option value="all">Ano completo · 2027</option><option value="sem1">1º semestre · Jan–Jun</option><option value="sem2">2º semestre · Jul–Dez</option>
       <option value="Jan/27">Janeiro</option><option value="Fev/27">Fevereiro</option><option value="Mar/27">Março</option><option value="Abr/27">Abril</option><option value="Mai/27">Maio</option><option value="Jun/27">Junho</option><option value="Jul/27">Julho</option><option value="Ago/27">Agosto</option><option value="Set/27">Setembro</option><option value="Out/27">Outubro</option><option value="Nov/27">Novembro</option><option value="Dez/27">Dezembro</option>
     </select></div>
     <div class="field"><label for="recruiter">Recrutador</label><select id="recruiter"><option value="all">Todos os recrutadores</option></select></div>
@@ -40,7 +40,7 @@ main{max-width:1440px;margin:0 auto;padding:24px clamp(14px,3vw,36px) 44px}
     <div class="card"><div class="metric-top">Candidatos registrados <span class="metric-icon">♙</span></div><div class="metric-value">—</div><div class="metric-foot">Nas abas mensais</div></div>
     <div class="card"><div class="metric-top">Entrevistas realizadas <span class="metric-icon">▣</span></div><div class="metric-value">—</div><div class="metric-foot">Marcadas como realizadas</div></div>
     <div class="card"><div class="metric-top">Contratações <span class="metric-icon">✓</span></div><div class="metric-value">—</div><div class="metric-foot">Coluna Contratado = Sim</div></div>
-    <div class="card"><div class="metric-top">Atingimento da meta <span class="metric-icon">◎</span></div><div class="metric-value">—</div><div class="metric-foot">Meta mensal de 4 contratações</div></div>
+    <div class="card"><div class="metric-top">Atingimento da meta <span class="metric-icon">◎</span></div><div class="metric-value">—</div><div class="metric-foot" id="attainmentFoot">Meta mensal de 4 contratações</div></div>
     <div class="card"><div class="metric-top">Aprovações <span class="metric-icon">★</span></div><div class="metric-value">—</div><div class="metric-foot">Aprovado/R&amp;S = Sim</div></div>
     <div class="card"><div class="metric-top">Desistências no processo <span class="metric-icon">↘</span></div><div class="metric-value">—</div><div class="metric-foot">Registros na coluna Desistências</div></div>
     <div class="card"><div class="metric-top">Desistências de contratação <span class="metric-icon">!</span></div><div class="metric-value">—</div><div class="metric-foot">Registros na coluna correspondente</div></div>
@@ -65,7 +65,7 @@ main{max-width:1440px;margin:0 auto;padding:24px clamp(14px,3vw,36px) 44px}
   <div class="section-title"><div><h2>Desempenho por recrutador</h2><p>Volume de entrevistas, aprovações, contratações e desistências</p></div></div>
   <section class="card table-wrap">
     <table><thead><tr><th>Recrutador</th><th class="num">Candidatos</th><th class="num">Entrevistas</th><th class="num">Aprovações</th><th class="num">Contratações</th><th class="num">Desistências</th><th class="num">Contribuição à meta global</th></tr></thead><tbody id="recruiterRows"><tr><td colspan="7" class="empty">Carregando dados…</td></tr></tbody></table>
-    <div class="footer" style="text-align:left">Atingimento individual calculado sobre a meta de 4 contratações por mês (48 no ano).</div>
+    <div class="footer" style="text-align:left">Atingimento individual calculado sobre a meta do período selecionado: 4 por mês, 24 por semestre ou 48 no ano. No semestre, as contratações podem ser concentradas em qualquer mês; o que vale é o total de 24.</div>
   </section>
   <div class="section-title"><div><h2>Detalhamento do mês</h2><p>Registros consolidados da aba selecionada</p></div></div>
   <section class="card table-wrap">
@@ -158,12 +158,12 @@ function setMetrics(rows){
   const attainment=target?Math.min(hired/target,1):0;
   const conversion=candidates?hired/candidates:0;
   const values=[candidates,interviews,hired,pct(attainment),approved,wd,cd,pct(conversion)];
-  document.querySelectorAll("#metrics .metric-value").forEach((el,i)=>el.textContent=values[i]);
+  document.querySelectorAll("#metrics .metric-value").forEach((el,i)=>el.textContent=values[i]);\n  const m=document.getElementById("month").value;document.getElementById("attainmentFoot").textContent=m==="all"?"Meta anual: 48 contratações por recrutador":(m==="sem1"||m==="sem2"?"Meta semestral: 24 contratações por recrutador":"Meta mensal: 4 contratações por recrutador");
 }
 function groupRecruiters(rows){
   const map=new Map();
   rows.forEach(r=>{const name=r.recruiter||"Sem recrutador";if(!map.has(name))map.set(name,[]);map.get(name).push(r);});
-  return [...map.entries()].map(([name,rs])=>({name,candidates:rs.filter(x=>x.candidate).length,interviews:count(rs,"interviewDone"),approved:count(rs,"approved"),hired:count(rs,"hired"),withdrawals:rs.filter(x=>isFilled(x.withdrawals)).length,attainment:count(rs,"hired")/(document.getElementById("month").value==="all"?TARGET_MONTH*12:TARGET_MONTH)})).sort((a,b)=>b.hired-a.hired||a.name.localeCompare(b.name,"pt-BR"));
+  return [...map.entries()].map(([name,rs])=>({name,candidates:rs.filter(x=>x.candidate).length,interviews:count(rs,"interviewDone"),approved:count(rs,"approved"),hired:count(rs,"hired"),withdrawals:rs.filter(x=>isFilled(x.withdrawals)).length,attainment:count(rs,"hired")/selectedTarget()})).sort((a,b)=>b.hired-a.hired||a.name.localeCompare(b.name,"pt-BR"));
 }
 function renderRecruiters(rows){
   const body=document.getElementById("recruiterRows"),data=groupRecruiters(rows);

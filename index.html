@@ -17,7 +17,7 @@ main{max-width:1440px;margin:0 auto;padding:24px clamp(14px,3vw,36px) 44px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px 18px;box-shadow:var(--shadow);min-width:0}.metric-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:650}.metric-icon{width:32px;height:32px;border-radius:10px;background:var(--green2);color:var(--green);display:grid;place-items:center;font-size:16px}.metric-value{font-size:30px;letter-spacing:-.04em;font-weight:800;margin:9px 0 1px}.metric-foot{font-size:12px;color:var(--muted)}.positive{color:var(--green)}.negative{color:var(--red)}
 .section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 2px 12px}.section-title h2{font-size:16px;margin:0}.section-title p{font-size:12px;color:var(--muted);margin:3px 0 0}
 .two{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.chart-card{min-height:300px}.chart-wrap{height:235px;position:relative;margin-top:12px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line)}th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:750}td{font-size:13px}.num{text-align:right;font-variant-numeric:tabular-nums}.pill{display:inline-flex;padding:4px 9px;border-radius:999px;background:var(--green2);color:var(--green);font-size:11px;font-weight:750}.bar{height:7px;background:#edf2ee;border-radius:20px;overflow:hidden;min-width:85px}.bar>i{display:block;height:100%;background:var(--green);border-radius:20px}.empty{padding:25px;text-align:center;color:var(--muted)}.error{background:#fff1ef;color:#9d2f2a;border:1px solid #f3c8c3;padding:12px 14px;border-radius:12px;margin:12px 0;display:none}.footer{color:var(--muted);font-size:11px;text-align:center;margin-top:24px}.loading{opacity:.6;pointer-events:none}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.three{grid-template-columns:1fr}}
+.bonus-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.bonus-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px 18px;box-shadow:var(--shadow)}.bonus-card h3{margin:0 0 4px;font-size:14px}.bonus-card p{margin:0;color:var(--muted);font-size:12px}.bonus-amount{font-size:27px;font-weight:850;letter-spacing:-.04em;margin:12px 0 2px;color:var(--green)}.bonus-sub{font-size:12px;color:var(--muted)}.bonus-rule{font-size:12px;color:var(--muted);margin:12px 2px 0}@media(max-width:900px){.bonus-grid{grid-template-columns:1fr}}@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.three{grid-template-columns:1fr}}
 @media(max-width:520px){header{padding:18px}.brand h1{font-size:18px}.grid{gap:9px}.card{padding:14px}.metric-value{font-size:25px}.toolbar{align-items:stretch}.field,.field select{width:100%}.hint{margin:0}}
 </style>
 </head>
@@ -46,6 +46,17 @@ main{max-width:1440px;margin:0 auto;padding:24px clamp(14px,3vw,36px) 44px}
     <div class="card"><div class="metric-top">Desistências de contratação <span class="metric-icon">!</span></div><div class="metric-value">—</div><div class="metric-foot">Registros na coluna correspondente</div></div>
     <div class="card"><div class="metric-top">Taxa de conversão em contratação <span class="metric-icon">％</span></div><div class="metric-value">—</div><div class="metric-foot">Contratações ÷ candidatos registrados</div></div>
   </section>
+  <div class="section-title"><div><h2>Bonificação semestral</h2><p>Apuração individual por recrutador e consolidado da equipe</p></div></div>
+  <section class="bonus-grid" id="bonusSummary">
+    <div class="bonus-card"><h3>1º semestre · Jan–Jun</h3><p>Resultado e bonificação acumulados</p><div class="bonus-amount">—</div><div class="bonus-sub">Equipe · aguardando dados</div></div>
+    <div class="bonus-card"><h3>2º semestre · Jul–Dez</h3><p>Resultado e bonificação acumulados</p><div class="bonus-amount">—</div><div class="bonus-sub">Equipe · aguardando dados</div></div>
+    <div class="bonus-card"><h3>Resultado anual · 2027</h3><p>Consolidação de janeiro a dezembro</p><div class="bonus-amount">—</div><div class="bonus-sub">Equipe · aguardando dados</div></div>
+  </section>
+  <p class="bonus-rule">Regra: meta de 4 contratações por recrutador/mês. Atingimento semestral = contratações ÷ 24. Abaixo de 70%: R$ 0; de 70% a 100%: bonificação proporcional de até R$ 750 por semestre. O resultado anual é informativo e não soma uma terceira bonificação.</p>
+  <div class="section-title"><div><h2>Apuração individual por recrutador</h2><p>Metas, atingimento e bonificação de cada semestre e do ano</p></div></div>
+  <section class="card table-wrap"><table><thead><tr><th>Recrutador</th><th class="num">Contratações 1º sem.</th><th class="num">Ating. 1º sem.</th><th class="num">Bônus 1º sem.</th><th class="num">Contratações 2º sem.</th><th class="num">Ating. 2º sem.</th><th class="num">Bônus 2º sem.</th><th class="num">Ating. anual</th><th class="num">Total de bônus</th></tr></thead><tbody id="bonusRecruiterRows"><tr><td colspan="9" class="empty">Carregando dados…</td></tr></tbody></table></section>
+  <div class="section-title"><div><h2>Consolidado da equipe</h2><p>Comparativo semestral e resultado anual da equipe</p></div></div>
+  <section class="card table-wrap"><table><thead><tr><th>Período</th><th class="num">Recrutadores</th><th class="num">Meta de contratações</th><th class="num">Contratações</th><th class="num">Atingimento</th><th class="num">Bonificação total</th></tr></thead><tbody id="bonusTeamRows"><tr><td colspan="6" class="empty">Carregando dados…</td></tr></tbody></table></section>
   <div class="section-title"><div><h2>Evolução mensal</h2><p>Contratações e desistências ao longo de 2027</p></div></div>
   <section class="two">
     <div class="card chart-card"><div class="metric-top">Contratações por mês</div><div class="chart-wrap"><canvas id="monthlyChart"></canvas></div></div>
@@ -54,7 +65,7 @@ main{max-width:1440px;margin:0 auto;padding:24px clamp(14px,3vw,36px) 44px}
   <div class="section-title"><div><h2>Desempenho por recrutador</h2><p>Volume de entrevistas, aprovações, contratações e desistências</p></div></div>
   <section class="card table-wrap">
     <table><thead><tr><th>Recrutador</th><th class="num">Candidatos</th><th class="num">Entrevistas</th><th class="num">Aprovações</th><th class="num">Contratações</th><th class="num">Desistências</th><th class="num">Contribuição à meta global</th></tr></thead><tbody id="recruiterRows"><tr><td colspan="7" class="empty">Carregando dados…</td></tr></tbody></table>
-    <div class="footer" style="text-align:left">A contribuição mostra quanto cada recrutador representa da meta global de 4 contratações no mês (ou 48 no ano). A meta individual por recrutador pode ser configurada separadamente, se for o caso.</div>
+    <div class="footer" style="text-align:left">Atingimento individual calculado sobre a meta de 4 contratações por mês (48 no ano).</div>
   </section>
   <div class="section-title"><div><h2>Detalhamento do mês</h2><p>Registros consolidados da aba selecionada</p></div></div>
   <section class="card table-wrap">
@@ -66,7 +77,7 @@ main{max-width:1440px;margin:0 auto;padding:24px clamp(14px,3vw,36px) 44px}
 const SHEET_ID = "14mJy20_mpHl2OGUOybSl9CdFd5Dw24UJH8eWIdDsLvY";
 const MONTHS = ["Jan/27","Fev/27","Mar/27","Abr/27","Mai/27","Jun/27","Jul/27","Ago/27","Set/27","Out/27","Nov/27","Dez/27"];
 const MONTH_LABELS = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
-const TARGET_MONTH = 4;
+const TARGET_MONTH = 4;\nconst SEMESTER_BONUS = 750;\nconst BONUS_THRESHOLD = 0.70;
 let allRows = [], charts = {};
 const norm = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
 const val = v => v == null ? "" : String(v).trim();
@@ -171,8 +182,28 @@ function renderCharts(){
   const rs=selectedRows(),wd=rs.filter(r=>isFilled(r.withdrawals)).length,cd=rs.filter(r=>isFilled(r.contractDrop)).length;
   chart("withdrawChart","doughnut",{labels:["Desistências no processo","Desistências de contratação"],datasets:[{data:[wd,cd],backgroundColor:["#e99b22","#d9534f"],borderWidth:0,hoverOffset:5}]},{cutout:"68%"});
 }
+function bonusFor(a){return a>=BONUS_THRESHOLD?Math.min(a,1)*SEMESTER_BONUS:0;}
+function money(v){return Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:2});}
+function periodStats(months){
+ const rs=allRows.filter(r=>months.includes(r.month)),names=[...new Set(rs.map(r=>r.recruiter).filter(Boolean))];
+ const hired=count(rs,"hired"),target=names.length*TARGET_MONTH*months.length;
+ const bonus=names.reduce((sum,n)=>sum+bonusFor(count(rs.filter(r=>r.recruiter===n),"hired")/(TARGET_MONTH*months.length)),0);
+ return {rows:rs,names,hired,target,attainment:target?hired/target:0,bonus};
+}
+function renderBonuses(){
+ const first=periodStats(MONTHS.slice(0,6)),second=periodStats(MONTHS.slice(6)),year=periodStats(MONTHS);
+ [first,second,year].forEach((x,i)=>{const el=document.querySelectorAll("#bonusSummary .bonus-card")[i];el.querySelector(".bonus-amount").textContent=money(x.bonus);el.querySelector(".bonus-sub").textContent="Equipe · "+pct(x.attainment)+" de atingimento · "+fmt(x.hired)+" / "+fmt(x.target)+" contratações";});
+ const names=[...new Set(allRows.map(r=>r.recruiter).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+ document.getElementById("bonusRecruiterRows").innerHTML=names.length?names.map(name=>{
+  const aRows=allRows.filter(r=>r.recruiter===name&&MONTHS.slice(0,6).includes(r.month)),bRows=allRows.filter(r=>r.recruiter===name&&MONTHS.slice(6).includes(r.month)),yRows=allRows.filter(r=>r.recruiter===name);
+  const ah=count(aRows,"hired"),bh=count(bRows,"hired"),a=ah/24,b=bh/24,y=(ah+bh)/48,ba=bonusFor(a),bb=bonusFor(b);
+  return `<tr><td><strong>${escapeHtml(name)}</strong></td><td class="num">${fmt(ah)} / 24</td><td class="num">${pct(a)}</td><td class="num"><strong>${money(ba)}</strong></td><td class="num">${fmt(bh)} / 24</td><td class="num">${pct(b)}</td><td class="num"><strong>${money(bb)}</strong></td><td class="num">${pct(y)}</td><td class="num"><strong>${money(ba+bb)}</strong></td></tr>`;
+ }).join(""):'<tr><td colspan="9" class="empty">Nenhum recrutador identificado nos dados.</td></tr>';
+ const row=(label,x)=>`<tr><td><strong>${label}</strong></td><td class="num">${x.names.length}</td><td class="num">${fmt(x.target)}</td><td class="num">${fmt(x.hired)}</td><td class="num">${pct(x.attainment)}</td><td class="num"><strong>${money(x.bonus)}</strong></td></tr>`;
+ document.getElementById("bonusTeamRows").innerHTML=row("1º semestre",first)+row("2º semestre",second)+row("Ano",year);
+}
 function render(){
-  const rows=selectedRows();setMetrics(rows);renderRecruiters(rows);renderCandidates(rows);renderCharts();
+  const rows=selectedRows();setMetrics(rows);renderRecruiters(rows);renderCandidates(rows);renderCharts();renderBonuses();
 }
 document.getElementById("month").addEventListener("change",render);
 document.getElementById("recruiter").addEventListener("change",render);
